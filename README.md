@@ -1,6 +1,8 @@
 # RTLWave
 
-[한국어](#한국어) · [English](#english) · [Windows x64 다운로드 / Download for Windows x64](https://github.com/HANSOOSEO/RTLWave/releases/download/v0.12.0/RTLWave_0.12.0_x64-setup.exe) · [Issues](https://github.com/HANSOOSEO/RTLWave/issues)
+[한국어](#한국어) · [English](#english) · [Issues](https://github.com/HANSOOSEO/RTLWave/issues)
+
+**다운로드 / Download** · [Windows x64 (.exe)](https://github.com/HANSOOSEO/RTLWave/releases/download/v0.12.0/RTLWave_0.12.0_x64-setup.exe) · [Ubuntu 24.04 amd64 (.deb)](https://github.com/HANSOOSEO/RTLWave/releases/download/v0.12.0/RTLWave_0.12.0_amd64.deb)
 
 Verilog 코드를 작성하고, 모듈을 연결하고, 파형의 특정 순간을 회로도에서 확인할 수 있는 데스크톱 앱입니다.
 
@@ -35,6 +37,18 @@ RTLWave is a desktop app for writing Verilog, wiring modules and inspecting sign
 
 시뮬레이션 도구는 현재 사용자 계정의 `%LOCALAPPDATA%\RTLWaveTools\v1`에 설치합니다. 시스템 PATH는 바꾸지 않습니다. 도구 설치에 실패하면 네트워크 연결과 이 폴더의 `setup-error.txt`를 확인한 뒤 설치 파일을 다시 실행하세요.
 
+### Ubuntu 24.04 설치 · amd64
+
+[Ubuntu 설치 파일(.deb)](https://github.com/HANSOOSEO/RTLWave/releases/download/v0.12.0/RTLWave_0.12.0_amd64.deb)을 내려받고 파일을 저장한 폴더에서 터미널을 열어 다음 명령을 실행하세요.
+
+```bash
+sudo apt install ./RTLWave_0.12.0_amd64.deb
+```
+
+APT가 Ubuntu 저장소에서 Verilator와 Icarus Verilog 등 필요한 패키지를 함께 설치합니다. 앱 목록에서 **RTLWave**를 열거나 터미널에 `rtlwave`를 입력하세요. 제거하려면 `sudo apt remove rtl-wave`를 실행하세요.
+
+WSL의 임시 Ubuntu 24.04 환경에서 설치, 가상 화면 실행, 시뮬레이션과 제거를 확인했습니다. 별도 Linux 데스크톱에서는 아직 검증하지 않았습니다.
+
 ### 첫 프로젝트에서 파형까지
 
 1. **새 프로젝트**에서 프로젝트 이름과 만들 위치를 정합니다. 처음에는 내 문서 폴더가 표시됩니다. 문서 폴더가 없으면 홈 폴더를 사용합니다. 위치를 직접 입력하거나 **찾아보기**로 변경할 수 있습니다. 다음에는 마지막으로 프로젝트를 만든 상위 폴더가 표시됩니다. 기존 설계가 있다면 **기존 폴더 열기**를 선택하세요.
@@ -43,7 +57,11 @@ RTLWave is a desktop app for writing Verilog, wiring modules and inspecting sign
 4. **실행 결과**에서 시뮬레이터를 고릅니다. **Ctrl+S**는 저장하고 시뮬레이션합니다. 상단 **저장** 버튼은 저장만 합니다. 저장하지 않은 변경 사항으로 실행하려면 **▶ 시뮬레이션**을 누릅니다. 테스트벤치가 여러 개면 원하는 파일을 우클릭해 **이 테스트벤치로 실행**을 선택합니다.
 5. **파형**에서 모듈을 펼치고 신호를 선택합니다. 파형을 클릭하면 빨간 커서가 이동합니다. **← / →**로 이전 또는 다음 변화 시점으로 이동합니다. 파형이 비어 있다면 **실행 설정 → 파형 기록**과 테스트벤치의 시간 지연을 확인하세요.
 
-**어떤 시뮬레이터를 사용할까요?** 기본 엔진인 Verilator는 첫 실행 때 C++ 컴파일 시간이 필요합니다. X나 Z를 확인하려면 Icarus Verilog를 선택하고 파형을 다시 기록하세요. 지정한 신호만 기록하는 모드와 가상 보드는 Icarus를 사용합니다.
+### 시뮬레이터 선택 가이드
+
+- **작은 설계를 빠르게 시험할 때는 Icarus Verilog**를 추천합니다. 모듈 하나를 수정하고 짧은 테스트벤치를 자주 다시 실행할 때 편리합니다.
+- **큰 설계나 긴 시뮬레이션에는 Verilator**를 추천합니다. RTLWave의 기본 엔진으로, 첫 실행 때 C++ 컴파일에 시간이 걸립니다. 실제 속도는 설계와 실행 환경에 따라 달라집니다.
+- **X/Z 값을 확인할 때는** 설계 크기와 관계없이 Icarus Verilog로 파형을 다시 기록하세요. 지정한 신호만 기록하는 모드와 가상 보드도 Icarus를 사용합니다.
 
 ### 기능별 사용법
 
@@ -73,6 +91,18 @@ The installer is unsigned. The [release page](https://github.com/HANSOOSEO/RTLWa
 
 Setup installs the tools for your account under `%LOCALAPPDATA%\RTLWaveTools\v1` and leaves the system PATH unchanged. If tool setup fails, check your connection and `setup-error.txt` in that folder, then run the installer again.
 
+### Install on Ubuntu 24.04 · amd64
+
+Download the [Ubuntu package (.deb)](https://github.com/HANSOOSEO/RTLWave/releases/download/v0.12.0/RTLWave_0.12.0_amd64.deb), open a terminal in the download folder and run the following command.
+
+```bash
+sudo apt install ./RTLWave_0.12.0_amd64.deb
+```
+
+APT installs dependencies including Verilator and Icarus Verilog from the Ubuntu repositories. Launch **RTLWave** from the applications menu or run `rtlwave`. To uninstall, run `sudo apt remove rtl-wave`.
+
+Installation, launch on a virtual display, simulation and removal were tested in a temporary Ubuntu 24.04 environment under WSL. Testing on a standalone Linux desktop is still pending.
+
 ### From a new project to your first waveform
 
 1. Choose **New project** and enter a name. The location defaults to your Documents folder on first use, or your home folder if Documents is unavailable. Type a path or select **Browse** to change it. RTLWave remembers the last parent folder you used to create a project. Choose **Open folder** to work on an existing design.
@@ -81,7 +111,11 @@ Setup installs the tools for your account under `%LOCALAPPDATA%\RTLWaveTools\v1`
 4. Pick a simulator in **Console**. Press **Ctrl+S** to save and simulate. The toolbar **Save** button only saves. Click **▶ Simulate** to run the current editor contents without saving. If you have multiple testbenches, right-click the one you want and choose **Use this testbench**.
 5. In **Waveforms**, expand a module and select signals. Click the timeline to place the red cursor. Use **← / →** to step between transitions. If the viewer is empty, check **Run settings → Waveform recording** and make sure your testbench advances time.
 
-**Choosing a simulator** — The default engine, Verilator, compiles C++ on the first run. To inspect X and Z values, select Icarus Verilog and record a new waveform. The virtual board and selected-signal recording use Icarus.
+### Choosing a simulator
+
+- **For quick tests on small designs, we recommend Icarus Verilog.** It works well when you frequently edit a module and rerun a short testbench.
+- **For large designs or long simulations, we recommend Verilator.** It is the default engine in RTLWave. The first run takes extra time to compile C++. Actual performance depends on the design and your system.
+- **To inspect X/Z values**, record a new waveform with Icarus Verilog regardless of design size. The virtual board and selected-signal recording also use Icarus.
 
 ### Feature guide
 
@@ -101,9 +135,9 @@ Run only HDL you trust. Simulations are not sandboxed. Complex generate construc
 
 ## 외부 도구 · External tools
 
-두 시뮬레이터는 별도 프로그램으로 실행됩니다. 설치 파일은 [MSYS2](https://www.msys2.org/)에서 각 패키지를 받습니다.
+두 시뮬레이터는 별도 프로그램으로 실행됩니다. Windows에서는 [MSYS2](https://www.msys2.org/), Ubuntu에서는 APT를 통해 설치합니다.
 
-RTLWave runs both simulators as separate programs. The Windows installer downloads their packages from MSYS2.
+RTLWave runs both simulators as separate programs. Windows setup uses MSYS2, and Ubuntu uses APT.
 
 | 도구 · Tool | 라이선스 · License | 패키지와 소스 · Package and source |
 | --- | --- | --- |
