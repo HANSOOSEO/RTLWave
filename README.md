@@ -6,6 +6,23 @@ Verilog 코드를 작성하고, 모듈을 연결하고, 파형의 특정 순간�
 
 RTLWave is a desktop app for writing Verilog, wiring modules and inspecting signal values on a schematic as you move through a waveform.
 
+![RTLWave schematic and waveforms at 105 ns · 105 ns의 회로도와 파형](docs/schematic-wave.png)
+
+**회로도와 파형 연동** · 빨간 커서를 105 ns에 놓으면 회로도와 파형 양쪽에서 두 곱셈기의 출력 `8`과 `16`, 합계 `24`, 누적값 `129`를 확인할 수 있습니다.
+
+**Schematic and waveforms** · At 105 ns, the pinned values on the schematic match the waveform readouts. The multipliers output `8` and `16`, their sum is `24`, and the accumulator holds `129`.
+
+<details>
+<summary><strong>가상 FPGA 보드 보기 · See the virtual FPGA board</strong></summary>
+
+![RTLWave Verilog editor and virtual board displaying 5A3C · 코드 편집기와 가상 보드](docs/virtual-board.png)
+
+**가상 보드** · 스위치 16개의 상태가 LED에 그대로 반영됩니다. 7세그먼트 표시기는 스위치 네 개씩을 묶어 16진수 `5A3C`로 보여줍니다.
+
+**Virtual board** · The LEDs mirror all 16 switches. Each seven-segment digit reads four switches, giving `5A3C` in hexadecimal.
+
+</details>
+
 ## 한국어
 
 ### Windows 설치
